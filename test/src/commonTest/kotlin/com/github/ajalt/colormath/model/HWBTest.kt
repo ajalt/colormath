@@ -35,4 +35,14 @@ class HWBTest {
         tolerance = 5e-3,
         testInverse = false
     )
+
+    @[Test JsName("HWB_to_HSV")]
+    fun `HWB to HSV`() = testColorConversions(
+        HWB(090.0, .000, .000) to HSV(090.0, 1.000, 1.000),
+        HWB(090.0, .200, .600) to HSV(090.0, 0.500, 0.400),
+        HWB(120.0, .400, .400) to HSV(120.0, 1.0 / 3.0, 0.600),
+        HWB(000.0, .400, .600) to HSV(000.0, 0.000, 0.400),
+        tolerance = 5e-3,
+        testInverse = false
+    )
 }
