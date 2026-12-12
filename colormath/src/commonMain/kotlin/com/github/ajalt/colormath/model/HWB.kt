@@ -69,11 +69,9 @@ data class HWB(override val h: Float, val w: Float, val b: Float, override val a
 
     override fun toHSV(): HSV {
         // http://alvyray.com/Papers/CG/HWB_JGTv208.pdf, Page 3
-        val w = this.w / 100
-        val b = this.b / 100
-        val s = 1 - w / (1 - b)
         val v = 1 - b
-        return HSV(h, s * 100, v * 100, alpha)
+        val s = if (v <= 0f) 0f else 1 - w / v
+        return HSV(h, s, v, alpha)
     }
 
     override fun toHWB(): HWB = this
