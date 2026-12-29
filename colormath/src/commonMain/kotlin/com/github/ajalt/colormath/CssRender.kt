@@ -197,11 +197,16 @@ private fun RGB.renderSRGB(
     alphaPercent: Boolean,
     renderAlpha: RenderCondition,
 ): String {
+    fun Float.channel() = when {
+        isNaN() -> "none"
+        rgbPercent -> render(true)
+        else -> (this * 255).roundToInt().coerceIn(0, 255).toString()
+    }
     return renderColorFn(
         if (namedRgba) "rgba" else "rgb",
-        if (rgbPercent) r.render(true) else toRGBInt().r.toString(),
-        if (rgbPercent) g.render(true) else toRGBInt().g.toString(),
-        if (rgbPercent) b.render(true) else toRGBInt().b.toString(),
+        r.channel(),
+        g.channel(),
+        b.channel(),
         alphaPercent = alphaPercent,
         renderAlpha = renderAlpha,
         commas = commas,

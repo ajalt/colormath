@@ -8,6 +8,12 @@ import kotlin.test.Test
 
 class RGBIntTest {
     @Test
+    fun missingChannels() {
+        RGBInt(1f, Float.NaN, .5f) shouldBe RGBInt(255, 0, 128)
+        RGBInt(1f, .5f, Float.NaN) shouldBe RGBInt(255, 128, 0)
+    }
+
+    @Test
     fun roundtrip() = roundtripTest(
         RGBInt(128, 128, 128, 128),
         RGBInt(128u, 128u, 128u, 128u),

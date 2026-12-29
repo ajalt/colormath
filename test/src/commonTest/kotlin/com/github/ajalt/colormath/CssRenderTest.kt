@@ -82,6 +82,13 @@ class CssRenderTest {
     }
 
     @Test
+    fun missingRgbChannels() {
+        Color.parse("rgb(none 0 255)").formatCssString() shouldBe "rgb(none 0 255)"
+        Color.parse("rgb(255 none 0)").formatCssString() shouldBe "rgb(255 none 0)"
+        Color.parse("rgb(0 255 none)").formatCssString() shouldBe "rgb(0 255 none)"
+    }
+
+    @Test
     fun formatCssString() = forAll(
         row(RGB.from255(1, 2, 3), "rgb(1 2 3)"),
         row(DisplayP3(.1, .2, .3), "color(display-p3 0.1 0.2 0.3)"),
