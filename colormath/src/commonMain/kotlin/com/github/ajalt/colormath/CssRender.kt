@@ -351,9 +351,13 @@ private fun Float.render(percent: Boolean = false, precision: Int = 4): String =
         val abs = absoluteValue
         val i = abs.toInt()
         val sgn = if (this < 0) "-" else ""
-        val d = ((abs - i) * (10.0.pow(precision))).roundToInt()
-        if (d == 0) toInt().toString()
-        else "$sgn$i.${d.toString().padStart(precision, '0').trimEnd('0')}"
+        val scale = 10.0.pow(precision)
+        val d = ((abs - i) * scale).roundToInt()
+        when (d) {
+            0 -> toInt().toString()
+            scale.toInt() -> "$sgn${i + 1}"
+            else -> "$sgn$i.${d.toString().padStart(precision, '0').trimEnd('0')}"
+        }
     }
 }
 

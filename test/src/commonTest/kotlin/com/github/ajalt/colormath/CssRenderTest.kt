@@ -24,6 +24,12 @@ import kotlin.test.Test
 private val XYZ55 = XYZColorSpace(Illuminant.D55)
 
 class CssRenderTest {
+    @Test
+    fun roundFractionIntoNextInteger() {
+        RGB(0, 0, 0, .99999).formatCssString() shouldBe "rgb(0 0 0 / 1)"
+        DisplayP3(-.99999, 1.99999, 0).formatCssString() shouldBe "color(display-p3 -1 2 0)"
+    }
+
     private data class P(
         val hueUnit: AngleUnit = AngleUnit.AUTO,
         val renderAlpha: RenderCondition = AUTO,
