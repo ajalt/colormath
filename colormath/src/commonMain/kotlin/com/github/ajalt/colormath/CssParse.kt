@@ -105,11 +105,12 @@ private fun color(
         else -> customColorSpaces.entries.firstOrNull { it.key == name }?.value
     } ?: return null
 
-    val values = match.groupValues[2].split(Regex("\\s+")).mapIndexed { i, str ->
-        percentOrNumber(str, space.components[i].max)
+    val values = match.groupValues[2].split(Regex("\\s+"))
+    if (values.size != space.components.size - 1) return null
+    val components = FloatArray(space.components.size) { i ->
+        if (i == values.size) alpha(match.groupValues[3])
+        else percentOrNumber(values[i], space.components[i].max)
     }
-    val components = FloatArray(space.components.size) { values.getOrElse(it) { 0f } }
-    components[components.lastIndex] = alpha(match.groupValues[3])
     return space.create(components)
 }
 

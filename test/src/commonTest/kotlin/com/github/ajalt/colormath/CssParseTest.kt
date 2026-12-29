@@ -57,6 +57,9 @@ class CssParseTest {
         row("hsl(1degrees,2%,3%)"),
         row("hsl(1ddeg,2%,3%)"),
         row("hsl(1Deg,2%,3%)"),
+        row("color(srgb 1 0)"),
+        row("color(srgb 1 0 0 1)"),
+        row("color(srgb 1 0 0 0 1)"),
         row("color(profoto-rgb 0.4835 0.9167 0.2188)")
     ) {
         shouldThrow<IllegalArgumentException> { Color.parse(it) }
