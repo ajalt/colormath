@@ -115,16 +115,8 @@ private fun color(
 }
 
 private fun rgb(match: MatchResult): Color {
-    val r = percentOrNumber(match.groupValues[1], RGB.components[0].max)
-    val g = percentOrNumber(match.groupValues[2], RGB.components[1].max)
-    val b = percentOrNumber(match.groupValues[3], RGB.components[2].max)
-    val a = alpha(match.groupValues[4])
-
-    return if (match.groupValues[1].endsWith("%")) {
-        RGB(r, g, b, a)
-    } else {
-        RGB(r / 255f, g / 255f, b / 255f, a)
-    }
+    fun channel(i: Int) = percentOrNumber(match.groupValues[i], 255f) / 255f
+    return RGB(channel(1), channel(2), channel(3), alpha(match.groupValues[4]))
 }
 
 private fun hsl(match: MatchResult): Color {
