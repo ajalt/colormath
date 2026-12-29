@@ -105,25 +105,18 @@ private fun color(
         else -> customColorSpaces.entries.firstOrNull { it.key == name }?.value
     } ?: return null
 
-    val values = match.groupValues[2].split(Regex("\\s+")).mapIndexed { i, str ->
-        percentOrNumber(str, space.components[i].max)
+    val values = match.groupValues[2].split(Regex("\\s+"))
+    if (values.size != space.components.size - 1) return null
+    val components = FloatArray(space.components.size) { i ->
+        if (i == values.size) alpha(match.groupValues[3])
+        else percentOrNumber(values[i], space.components[i].max)
     }
-    val components = FloatArray(space.components.size) { values.getOrElse(it) { 0f } }
-    components[components.lastIndex] = alpha(match.groupValues[3])
     return space.create(components)
 }
 
 private fun rgb(match: MatchResult): Color {
-    val r = percentOrNumber(match.groupValues[1], RGB.components[0].max)
-    val g = percentOrNumber(match.groupValues[2], RGB.components[1].max)
-    val b = percentOrNumber(match.groupValues[3], RGB.components[2].max)
-    val a = alpha(match.groupValues[4])
-
-    return if (match.groupValues[1].endsWith("%")) {
-        RGB(r, g, b, a)
-    } else {
-        RGB(r / 255f, g / 255f, b / 255f, a)
-    }
+    fun channel(i: Int) = percentOrNumber(match.groupValues[i], 255f) / 255f
+    return RGB(channel(1), channel(2), channel(3), alpha(match.groupValues[4]))
 }
 
 private fun hsl(match: MatchResult): Color {

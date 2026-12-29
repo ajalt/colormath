@@ -197,11 +197,16 @@ private fun RGB.renderSRGB(
     alphaPercent: Boolean,
     renderAlpha: RenderCondition,
 ): String {
+    fun Float.channel() = when {
+        isNaN() -> "none"
+        rgbPercent -> render(true)
+        else -> (this * 255).roundToInt().coerceIn(0, 255).toString()
+    }
     return renderColorFn(
         if (namedRgba) "rgba" else "rgb",
-        if (rgbPercent) r.render(true) else toRGBInt().r.toString(),
-        if (rgbPercent) g.render(true) else toRGBInt().g.toString(),
-        if (rgbPercent) b.render(true) else toRGBInt().b.toString(),
+        r.channel(),
+        g.channel(),
+        b.channel(),
         alphaPercent = alphaPercent,
         renderAlpha = renderAlpha,
         commas = commas,
@@ -351,9 +356,13 @@ private fun Float.render(percent: Boolean = false, precision: Int = 4): String =
         val abs = absoluteValue
         val i = abs.toInt()
         val sgn = if (this < 0) "-" else ""
-        val d = ((abs - i) * (10.0.pow(precision))).roundToInt()
-        if (d == 0) toInt().toString()
-        else "$sgn$i.${d.toString().padStart(precision, '0').trimEnd('0')}"
+        val scale = 10.0.pow(precision)
+        val d = ((abs - i) * scale).roundToInt()
+        when (d) {
+            0 -> toInt().toString()
+            scale.toInt() -> "$sgn${i + 1}"
+            else -> "$sgn$i.${d.toString().padStart(precision, '0').trimEnd('0')}"
+        }
     }
 }
 

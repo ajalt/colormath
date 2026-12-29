@@ -57,6 +57,9 @@ class CssParseTest {
         row("hsl(1degrees,2%,3%)"),
         row("hsl(1ddeg,2%,3%)"),
         row("hsl(1Deg,2%,3%)"),
+        row("color(srgb 1 0)"),
+        row("color(srgb 1 0 0 1)"),
+        row("color(srgb 1 0 0 0 1)"),
         row("color(profoto-rgb 0.4835 0.9167 0.2188)")
     ) {
         shouldThrow<IllegalArgumentException> { Color.parse(it) }
@@ -124,6 +127,8 @@ class CssParseTest {
         row("#234", RGB.from255(34, 51, 68)),
         row("#FEDCBA", RGB.from255(254, 220, 186)),
         row("rgb(100%, 0%, 0%)", RGB.from255(255, 0, 0)),
+        row("rgb(255 50% 0)", RGB(1, .5, 0)),
+        row("rgb(100% 128 0 / 50%)", RGB(1, 128 / 255f, 0, .5)),
         row("rgba(2, 3, 4, 50%)", RGB.from255(2, 3, 4).copy(alpha = .5f)),
         row("rgb(-2, 3, 4)", RGB.from255(-2, 3, 4)),
         row("rgb(100, 200, 300)", RGB.from255(100, 200, 300)),
